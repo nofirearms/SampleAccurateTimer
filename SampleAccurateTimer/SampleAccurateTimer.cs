@@ -2,7 +2,7 @@
 using SharpDX.Multimedia;
 using SharpDX.XAudio2;
 
-namespace SampleAccurateTimer
+namespace SampleAccurateTimer.Core
 {
     public class SampleAccurateTimer : IDisposable
     {
@@ -10,13 +10,16 @@ namespace SampleAccurateTimer
         private readonly MasteringVoice _master;
         private readonly SourceVoice _voice;
         private readonly AudioBuffer _buffer;
+        private readonly Action _callback;
 
         public event Action Tick;
 
-        public SampleAccurateTimer(int intervalMs)
+        public SampleAccurateTimer(double intervalMs, Action callback = null)
         {
             _xaudio = new XAudio2();
             _master = new MasteringVoice(_xaudio);
+
+            if (callback != null) _callback = callback;
 
             // Формат аудио (можно любой)
             var format = new WaveFormat(44_100, 16, 1);
@@ -24,7 +27,7 @@ namespace SampleAccurateTimer
             _voice = new SourceVoice(_xaudio, format, true);
 
             // Длина интервала в сэмплах
-            int samples = format.SampleRate * intervalMs / 1000;
+            int samples = (int)(format.SampleRate * intervalMs / 1000);
 
             // Создаём тихий буфер нужной длины
             byte[] silence = new byte[samples * format.BlockAlign];
@@ -64,6 +67,7 @@ namespace SampleAccurateTimer
         public void OnBufferEnd(IntPtr pBufferContext)
         {
             Tick?.Invoke();
+            _callback?.Invoke(); 
 
             // Зацикливаем
             _voice.SubmitSourceBuffer(_buffer, null);

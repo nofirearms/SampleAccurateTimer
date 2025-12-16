@@ -9,5 +9,15 @@
   <ItemGroup>
     <PackageReference Include="SharpDX.XAudio2" Version="4.2.0" />
   </ItemGroup>
+	
+    <PropertyGroup>
+		<PackageId>SampleAccurateTimer</PackageId>
+	    <Version>0.1.0</Version>
+		<Authors>superuser</Authors>
+		<SymbolPackageFormat>snupkg</SymbolPackageFormat>
+		<RepositoryUrl>https://github.com/nofirearms/SampleAccurateTimer.git</RepositoryUrl>
+		<PackageProjectUrl>https://github.com/nofirearms/SampleAccurateTimer.git</PackageProjectUrl>
+		
+	</PropertyGroup>
 
 </Project>
